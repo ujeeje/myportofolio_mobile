@@ -4,6 +4,8 @@ NPM : 2506614795
 
 Kelas : PBP A
 
+[![CI](https://github.com/ujeeje/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/ujeeje/myportofolio_mobile/actions/workflows/main.yaml)
+
 # My Portofolio - Mobile
 
 My Portofolio adalah aplikasi mobile berisikan portofolio pribadi saya yang dibangun dengan framework Flutter.
@@ -26,6 +28,7 @@ My Portofolio adalah aplikasi mobile berisikan portofolio pribadi saya yang diba
    - Menambahkan fungsi `onTap` menggunakan `InkWell` pada setiap `ItemCard` yang memunculkan `SnackBar` berisi pesan interaktif: `"Kamu telah menekan tombol [Nama Tombol]!"`.
 
 ## Tugas 7
+
 1. Widget tree pada Flutter adalah susunan tree yang merepresentasikan seluruh komponen antarmuka pada aplikasi. Di Flutter, hampir segala elemen visual dibangun menggunakan widget yang saling bersarang satu sama lain. parent-child relationship bekerja dengan cara parent-widget membungkus serta mengatur tata letak, ukuran batas, atau konfigurasi properti dari child-widget-nya. Ketika terjadi pembaruan atau perubahan pada parent-widget Flutter akan otomatis rebuild pada chain yang tersambung pada child-widget yang berada di bawahnya.
 
 2. Dalam proyek ini, antarmuka dibangun menggunakan berbagai widget bawaan Flutter. Struktur dasar halaman menggunakan MaterialApp, Scaffold, dan AppBar dengan fondasi StatelessWidget (MyApp dan MyHomePage). Tata letak diatur melalui Column, Row, Padding, Center, SizedBox, dan GridView.count untuk kisi menu, sedangkan komponen visualnya memanfaatkan Card, Container (dengan penyesuaian lebar MediaQuery), Text, dan Icon. Untuk interaktivitas, aplikasi menggunakan Material dan InkWell untuk efek sentuhan tombol, serta ScaffoldMessenger dan SnackBar untuk menampilkan notifikasi pesan.
@@ -67,6 +70,7 @@ Untuk pengerjaan tugas kali ini, saya menggunakan generative AI untuk memeriksa 
    - Mempertahankan opsi `Home` dan `Add Project` pada drawer untuk mendukung navigasi antarhalaman.
 
 ## Tugas 8
+
 1. Navigator.push() menambahkan halaman baru ke atas tumpukan (stack) navigasi, sehingga halaman sebelumnya tetap ada di bawahnya dan pengguna bisa kembali lewat tombol back. Navigator.pushReplacement() mengganti halaman yang sedang tampil dengan halaman baru, jadi halaman lama dibuang dari stack dan pengguna tidak bisa kembali ke halaman tersebut. Navigator.pop() mengeluarkan halaman teratas dari stack sehingga tampilan kembali ke halaman di bawahnya. Untuk membuka formulir dari kartu aksi, metode yang digunakan adalah Navigator.push() (dengan MaterialPageRoute) di dalam onTap pada InkWell kartu, karena pengguna perlu bisa kembali ke halaman utama setelah selesai mengisi atau membatalkan formulir. Opsi Home di drawer membawa pengguna kembali ke halaman utama dengan Navigator.pushReplacement() ke halaman utama (MyHomePage). Dengan begitu halaman yang sedang aktif diganti oleh halaman utama, dan stack tidak menumpuk setiap kali pengguna berpindah lewat drawer.
 
 2. Scaffold berperan sebagai kerangka dasar halaman yang menyediakan slot standar, yaitu appBar di atas, drawer di sisi kiri, dan body untuk isi halaman. AppBar menjaga judul dan gaya bagian atas tetap seragam, sedangkan Drawer menyediakan menu navigasi yang sama di setiap halaman. Karena setiap halaman memakai susunan yang sama, pengguna selalu menemukan navigasi di tempat yang sama dan pengembang tidak perlu menulis ulang struktur dasar. Contoh penggunaan warna tema portofolio di lebih dari satu halaman: warna utama tema diambil lewat Theme.of(context).colorScheme.primary atau didefinisikan di ThemeData pada MaterialApp, lalu dipakai sebagai backgroundColor pada AppBar di halaman utama dan halaman formulir, serta sebagai warna header pada DrawerHeader. Dengan begitu perubahan warna cukup dilakukan di satu tempat dan langsung berlaku di semua halaman tersebut.
@@ -75,12 +79,46 @@ Untuk pengerjaan tugas kali ini, saya menggunakan generative AI untuk memeriksa 
 
 4. GlobalKey<FormState> adalah kunci unik yang dipasang pada widget Form agar kita bisa mengakses FormState dari luar, misalnya dari onPressed tombol Simpan. validator adalah fungsi pada setiap TextFormField yang menerima teks yang dimasukkan pengguna, lalu mengembalikan pesan error jika nilainya tidak valid atau null jika valid. validate() adalah metode pada FormState yang dipanggil lewat _formKey.currentState!.validate(), dan ia menjalankan seluruh fungsi validator pada field di dalam form. Jika semuanya mengembalikan null, validate() bernilai true dan data boleh diproses, sedangkan jika ada satu saja yang gagal, pesan error ditampilkan dan data tidak disimpan. Contoh nilai yang ditolak: field harga diisi dengan angka negatif seperti -5000, atau field nama dibiarkan kosong atau hanya berisi spasi. Memilih jenis input atau papan ketik saja (misalnya keyboardType: TextInputType.number) belum cukup karena itu hanya mengatur tampilan papan ketik, bukan memeriksa isi yang sebenarnya. Pengguna masih bisa menempelkan teks (paste), mengisi angka yang tidak masuk akal, atau mengosongkan field, sehingga validasi tetap diperlukan untuk menjamin data yang masuk benar-benar sesuai aturan.
 
-
 ## Riwayat Penggunaan Generative AI - Tugas 8
 
 Untuk pengerjaan tugas kali ini, saya menggunakan generative AI untuk memeriksa checklist pengerjaan tugas yang disesuaikan dengan kondisi projek saya saat ini yang sudah dibuat mengikuti panduan Tutorial 9. Generative AI memeberikan checklist tugas yang belum diselesaikan, memandu dalam mengerjakan checklist pengerjaan tugas, dan memeriksa hasil akhir dari pengerjaan Tugas 8.
 
 - https://chatgpt.com/s/cx_6b046e55255081918db9b0e55c6d6d73
+
+## Riwayat perubahan - Tutorial 10 & Tugas 09
+
+1. **Integrasi REST API Proyek**
+   - Menambahkan `ApiClient` pada `lib/services/api_client.dart` untuk mengambil dan menambahkan data proyek melalui Django REST Framework.
+   - Membuat model `Project` di `lib/models/project.dart` dengan `json_serializable` agar konversi data JSON API ke objek Dart dilakukan secara konsisten.
+   - Menambahkan konfigurasi `API_BASE_URL` pada `lib/config.dart`, yang dapat dioverride melalui `--dart-define`.
+2. **Autentikasi Token dan Proteksi Halaman:**
+   - Membuat `AuthState`, halaman `LoginScreen`, dan widget `AuthGuard` untuk menyimpan token autentikasi serta membatasi halaman yang memerlukan login.
+   - Mengirim token melalui header `Authorization` saat pengguna menambahkan proyek.
+3. **Daftar, Detail, dan Form Proyek Terhubung API:**
+   - Menambahkan `ProjectListScreen` dengan `FutureBuilder`, indikator pemuatan, penanganan error, dan fitur muat ulang data.
+   - Menambahkan `ProjectDetailScreen` untuk menampilkan informasi lengkap proyek.
+   - Memperbarui `ProjectFormPage`, kartu proyek, drawer, dan menu agar pengguna dapat membuka daftar proyek, melihat detail, serta menambahkan proyek melalui API.
+4. **Integrasi Pengalaman dan Serialisasi JSON**
+   - Menambahkan model `Experience`, layar daftar dan detail pengalaman, serta endpoint API untuk mengambil dan menambahkan data pengalaman.
+   - Menambahkan navigasi ke daftar pengalaman pada menu, drawer, dan kartu aksi halaman utama.
+   - Menjalankan `build_runner` untuk menghasilkan berkas `*.g.dart` dari model JSON; berkas hasil generate tersebut dikecualikan dari Git melalui `.gitignore`.
+5. **CI/CD:**
+   - Menambahkan GitHub Actions untuk menjalankan format, analisis statis, pengujian, pembuatan kode serialisasi JSON, dan build APK rilis.
+   - Mengunggah APK rilis sebagai artifact workflow dan menggunakan GitHub Variables untuk memasok `API_BASE_URL` saat proses build.
+
+## Tugas 9
+1. `@JsonSerializable(fieldRename: FieldRename.snake)` membuat nama properti Dart otomatis diubah menjadi nama field Django, sedangkan `@JsonKey(includeToJson: false)` membuat field server seperti `id` dan `startedAt` tidak ikut dikirim saat `toJson()`. Dengan `Map<String, dynamic>`, nama key ditulis sebagai string, sehingga typo atau salah gaya penulisan tidak terdeteksi compiler. Bug yang dicegah jika di widget kita menulis `'techStack': ...` atau `'tech_stak': ...`, DRF tidak menemukan field wajib `tech_stack` dan membalas 400 "This field is required", padahal form sudah terisi dan kodenya tampak benar. Dengan model, nama field dibuat otomatis oleh kode hasil generate, jadi kecocokan dengan serializer Django terjaga.
+
+2. `build()` dapat dipanggil berulang kali, misalnya saat `setState`, rotasi layar, atau papan ketik muncul. Jika `Future` dibuat di dalam `build()`, setiap rebuild akan mengirim request HTTP baru dan `FutureBuilder` kembali ke status loading. Dengan memanggil `getProjects()` di `initState()`, request hanya dijalankan sekali dan hasilnya disimpan di `projectsFuture`, dan request baru hanya dibuat saat disengaja, seperti di `reload()`. Adapun `ApiClient` sebaiknya melempar `ApiException` karena UI tidak bisa membedakan 401 (token tidak valid), 404, atau 500, sehingga error tampak seperti data kosong atau memicu crash null. `ApiException` membawa `statusCode` dan isi response, sehingga error otomatis ditangani lewat `hasError` dan layar bisa menampilkan pesan yang tepat, misalnya "Session expired" pada status 401.
+
+3. SessionAuthentication milik Django menyimpan status login di server. Setelah login, browser diberi cookie `sessionid` yang dikirim otomatis di setiap request. Karena itu request yang mengubah data harus dilapisi CSRF. TokenAuthentication milik DRF bekerja dengan klien login ke `/api/v1/auth/token/`, menerima token, lalu mengirimnya sendiri lewat header `Authorization: Token <token>` di setiap request tanpa cookie dan CSRF. `myportofolio_mobile` memakai TokenAuthentication karena Flutter tidak menyimpan dan mengirim cookie seperti browser. Karena itu, signature login berupa token disimpan di `AuthState` lalu dikirim sendiri lewat header `Authorization` oleh `api_client.dart`. SessionAuthentication tetap diaktifkan karena versi web portofolio masih memakai login berbasis session. Dengan mendaftarkan keduanya di REST framework, satu API yang sama bisa dipakai mobile dengan token dan web dengan session. Token digunakan terlebih dahulu supaya kredensial mobile yang salah menghasilkan error 401 dan bukan 403 (CSRF error).
+
+4. Job `build` menggunakan workflow `very_good_workflows` untuk menjaga kualitas kode. Prosesnya diawali dengan instalasi dependency, lalu `build_runner` dijalankan agar file `*.g.dart` ter-generate. Setelah itu, workflow memeriksa format kode, menjalankan `flutter analyze`, menjalankan test beserta coverage-nya, dan memverifikasi batas minimum coverage. Pada pipeline ini, `min_coverage` diatur ke 0 sehingga pengecekan coverage tidak pernah membuat job failed. Job `build_apk` hanya berjalan apabila job `build` berhasil, dan bertugas membuat APK release. File `*.g.dart` dimasukkan ke `.gitignore` karena merupakan hasil generate dari `project.dart` dan `experience.dart` yang dapat dibuat ulang kapan pun. Dengan begitu, file tersebut tidak perlu di-commit dan tidak memicu conflict atau ketidaksesuaian dengan model aslinya. CI tetap dapat menjalankan analyze dan build karena `build_runner` dieksekusi lebih dulu. Adapun setelah clone repo, `build_runner` perlu dijalankan sekali secara lokal.
+
+## Riwayat Penggunaan Generative AI - Tugas 9
+Untuk pengerjaan tugas kali ini, saya menggunakan generative AI untuk memeriksa checklist pengerjaan tugas yang disesuaikan dengan kondisi projek saya saat ini yang sudah dibuat mengikuti panduan Tutorial 10. Generative AI memeberikan checklist tugas yang belum diselesaikan, memandu dalam mengerjakan checklist pengerjaan tugas, dan memeriksa hasil akhir dari pengerjaan Tugas 9.
+
+- https://chatgpt.com/s/cx_6b0cfafdc79881918a89bfc8d0eacb7b
 
 ## Panduan Setup
 
